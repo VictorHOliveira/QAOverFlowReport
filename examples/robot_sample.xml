@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.0" generated="2024-01-15T10:30:00.000000" rpa="false">
+  <suite id="s1" name="Root Suite" source="tests">
+    <suite id="s1-s1" name="Login Tests" source="tests/login_tests.robot">
+      <test id="s1-s1-t1" name="Valid Login With Correct Credentials">
+        <kw name="Given User Is On Login Page">
+          <status status="PASS" starttime="20240115 10:00:00.000" endtime="20240115 10:00:01.200" elapsed="1200"></status>
+        </kw>
+        <kw name="When User Enters Valid Credentials">
+          <status status="PASS" starttime="20240115 10:00:01.200" endtime="20240115 10:00:02.500" elapsed="1300"></status>
+        </kw>
+        <kw name="Then User Should See Dashboard">
+          <status status="PASS" starttime="20240115 10:00:02.500" endtime="20240115 10:00:03.800" elapsed="1300"></status>
+        </kw>
+        <tags>
+          <tag>smoke</tag>
+          <tag>critical</tag>
+        </tags>
+        <status status="PASS" starttime="20240115 10:00:00.000" endtime="20240115 10:00:03.800" elapsed="3800"></status>
+      </test>
+      <test id="s1-s1-t2" name="Login With Invalid Password">
+        <kw name="Given User Is On Login Page">
+          <status status="PASS" starttime="20240115 10:00:05.000" endtime="20240115 10:00:06.100" elapsed="1100"></status>
+        </kw>
+        <kw name="When User Enters Invalid Password">
+          <status status="PASS" starttime="20240115 10:00:06.100" endtime="20240115 10:00:07.200" elapsed="1100"></status>
+        </kw>
+        <kw name="Then Error Message Should Appear">
+          <status status="FAIL" starttime="20240115 10:00:07.200" endtime="20240115 10:00:10.500" elapsed="3300">
+            Expected error message "Invalid credentials" not found on page
+          </status>
+        </kw>
+        <tags>
+          <tag>regression</tag>
+        </tags>
+        <status status="FAIL" starttime="20240115 10:00:05.000" endtime="20240115 10:00:10.500" elapsed="5500">
+          Expected error message "Invalid credentials" not found on page
+        </status>
+      </test>
+      <test id="s1-s1-t3" name="Login With Empty Fields">
+        <kw name="Given User Is On Login Page">
+          <status status="PASS" starttime="20240115 10:00:12.000" endtime="20240115 10:00:13.100" elapsed="1100"></status>
+        </kw>
+        <kw name="When User Clicks Login Without Credentials">
+          <status status="PASS" starttime="20240115 10:00:13.100" endtime="20240115 10:00:14.200" elapsed="1100"></status>
+        </kw>
+        <kw name="Then Validation Messages Should Appear">
+          <status status="PASS" starttime="20240115 10:00:14.200" endtime="20240115 10:00:15.800" elapsed="1600"></status>
+        </kw>
+        <status status="PASS" starttime="20240115 10:00:12.000" endtime="20240115 10:00:15.800" elapsed="3800"></status>
+      </test>
+    </suite>
+    <suite id="s1-s2" name="Payment Tests" source="tests/payment_tests.robot">
+      <test id="s1-s2-t1" name="Process Valid Payment">
+        <kw name="Given User Has Items In Cart">
+          <status status="PASS" starttime="20240115 10:15:00.000" endtime="20240115 10:15:02.000" elapsed="2000"></status>
+        </kw>
+        <kw name="When User Proceeds To Checkout">
+          <status status="PASS" starttime="20240115 10:15:02.000" endtime="20240115 10:15:04.500" elapsed="2500"></status>
+        </kw>
+        <kw name="Then Payment Should Be Processed">
+          <status status="FAIL" starttime="20240115 10:15:04.500" endtime="20240115 10:15:12.000" elapsed="7500">
+            Payment gateway timeout after 7 seconds
+          </status>
+        </kw>
+        <status status="FAIL" starttime="20240115 10:15:00.000" endtime="20240115 10:15:12.000" elapsed="12000">
+          Payment gateway timeout after 7 seconds
+        </status>
+      </test>
+      <test id="s1-s2-t2" name="Process Refund">
+        <kw name="Given User Requests Refund">
+          <status status="PASS" starttime="20240115 10:15:15.000" endtime="20240115 10:15:16.500" elapsed="1500"></status>
+        </kw>
+        <kw name="When Admin Approves Refund">
+          <status status="PASS" starttime="20240115 10:15:16.500" endtime="20240115 10:15:18.000" elapsed="1500"></status>
+        </kw>
+        <kw name="Then Refund Should Be Issued">
+          <status status="PASS" starttime="20240115 10:15:18.000" endtime="20240115 10:15:19.800" elapsed="1800"></status>
+        </kw>
+        <status status="PASS" starttime="20240115 10:15:15.000" endtime="20240115 10:15:19.800" elapsed="4800"></status>
+      </test>
+      <test id="s1-s2-t3" name="Payment With Invalid Card">
+        <kw name="Given User Has Items In Cart">
+          <status status="PASS" starttime="20240115 10:15:22.000" endtime="20240115 10:15:24.000" elapsed="2000"></status>
+        </kw>
+        <kw name="When User Enters Invalid Card Details">
+          <status status="PASS" starttime="20240115 10:15:24.000" endtime="20240115 10:15:25.500" elapsed="1500"></status>
+        </kw>
+        <kw name="Then Payment Should Be Declined">
+          <status status="PASS" starttime="20240115 10:15:25.500" endtime="20240115 10:15:27.000" elapsed="1500"></status>
+        </kw>
+        <status status="PASS" starttime="20240115 10:15:22.000" endtime="20240115 10:15:27.000" elapsed="5000"></status>
+      </test>
+    </suite>
+  </suite>
+</robot>

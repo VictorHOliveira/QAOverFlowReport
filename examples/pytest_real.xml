@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="2" time="0.875" timestamp="2024-06-10T14:30:00.123456">
+    <testcase classname="test_sample.TestLogin" name="test_valid_login" time="0.312">
+    </testcase>
+    <testcase classname="test_sample.TestLogin" name="test_invalid_password" time="0.563">
+    </testcase>
+  </testsuite>
+  <testsuite name="pytest" errors="0" failures="1" skipped="1" tests="3" time="1.234" timestamp="2024-06-10T14:30:01.000000">
+    <testcase classname="test_sample.TestLogin" name="test_account_locked" time="0.201">
+    </testcase>
+    <testcase classname="test_sample.TestLogin" name="test_remember_me" time="0.000">
+      <skipped message="Feature not implemented yet"/>
+    </testcase>
+    <testcase classname="test_sample.TestLogin" name="test_brute_force_protection" time="0.412">
+      <failure message="AssertionError: Rate limiting not triggered after 5 attempts">
+        self.doSomething("test_brute_force_protection")[0;31mE       AssertionError: Rate limiting not triggered after 5 attempts[0m
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="pytest" errors="1" failures="1" skipped="0" tests="3" time="1.567" timestamp="2024-06-10T14:30:02.500000">
+    <testcase classname="test_sample.TestRegistration" name="test_new_user" time="0.823">
+    </testcase>
+    <testcase classname="test_sample.TestRegistration" name="test_duplicate_email" time="0.612">
+      <failure message="AssertionError: Duplicate email validation failed - no error raised">
+        def test_duplicate_email(self):[0;31mE           AssertionError: Duplicate email validation failed - no error raised[0m
+      </failure>
+    </testcase>
+    <testcase classname="test_sample.TestRegistration" name="test_weak_password_accepted" time="0.132">
+      <failure message="AssertionError: Password '12345' was accepted without validation">
+        assert False, "Password '12345' was accepted without validation"
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="pytest" errors="1" failures="1" skipped="0" tests="3" time="1.890" timestamp="2024-06-10T14:30:04.500000">
+    <testcase classname="test_sample.TestRegistration" name="test_password_strength" time="0.205">
+    </testcase>
+    <testcase classname="test_sample.TestRegistration" name="test_registration_email_timeout" time="0.321">
+      <error message="ConnectionError: SMTP server smtp.example.com:25 timed out" type="ConnectionError">
+        raise ConnectionError("SMTP server smtp.example.com:25 timed out")
+      </error>
+    </testcase>
+    <testcase classname="test_sample.TestAPI" name="test_get_users" time="0.189">
+    </testcase>
+  </testsuite>
+  <testsuite name="pytest" errors="0" failures="1" skipped="1" tests="4" time="2.456" timestamp="2024-06-10T14:30:06.000000">
+    <testcase classname="test_sample.TestDashboard" name="test_dashboard_load" time="0.402">
+    </testcase>
+    <testcase classname="test_sample.TestDashboard" name="test_widget_data_mismatch" time="0.715">
+      <failure message="AssertionError: Expected 4 widgets, found 3">
+        widgets = ["chart", "table", "stats"][0;31mE       AssertionError: Expected 4 widgets, found 3[0m
+      </failure>
+    </testcase>
+    <testcase classname="test_sample.TestDashboard" name="test_export_csv" time="1.215">
+    </testcase>
+    <testcase classname="test_sample.TestDashboard" name="test_export_pdf" time="0.000">
+      <skipped message="Export feature under maintenance"/>
+    </testcase>
+  </testsuite>
+  <testsuite name="pytest" errors="0" failures="1" skipped="0" tests="4" time="2.100" timestamp="2024-06-10T14:30:08.500000">
+    <testcase classname="test_sample.TestAPI" name="test_api_rate_limit" time="0.523">
+      <failure message="AssertionError: Rate limit exceeded at attempt 4">
+        for i in range(5):[0;31mE               AssertionError: Rate limit exceeded at attempt 4[0m
+      </failure>
+    </testcase>
+    <testcase classname="test_sample.TestAPI" name="test_api_endpoints[users]" time="0.151">
+    </testcase>
+    <testcase classname="test_sample.TestAPI" name="test_api_endpoints[posts]" time="0.148">
+    </testcase>
+    <testcase classname="test_sample.TestAPI" name="test_api_endpoints[comments]" time="0.152">
+    </testcase>
+  </testsuite>
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="2" time="0.450" timestamp="2024-06-10T14:30:10.000000">
+    <testcase classname="test_sample.TestAPI" name="test_api_auth_required" time="0.103">
+    </testcase>
+    <testcase classname="test_sample.TestAPI" name="test_api_invalid_json" time="0.347">
+    </testcase>
+  </testsuite>
+</testsuites>

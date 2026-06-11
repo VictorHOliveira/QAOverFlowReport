@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="All Tests" tests="12" failures="3" errors="1" skipped="2" time="45.234">
+  <testsuite name="TestSuite.Login" tests="5" failures="1" errors="0" skipped="1" time="18.542" timestamp="2024-01-15T10:00:00">
+    <testcase name="test_valid_login" classname="LoginTests" time="3.245">
+    </testcase>
+    <testcase name="test_invalid_password" classname="LoginTests" time="4.112">
+      <failure message="Expected error message not displayed" type="AssertionError">
+        Expected: "Invalid credentials" but got: "Server Error"
+      </failure>
+    </testcase>
+    <testcase name="test_empty_username" classname="LoginTests" time="2.891">
+    </testcase>
+    <testcase name="test_account_locked" classname="LoginTests" time="5.001">
+    </testcase>
+    <testcase name="test_remember_me" classname="LoginTests" time="3.293">
+      <skipped message="Feature not implemented yet"/>
+    </testcase>
+  </testsuite>
+  <testsuite name="TestSuite.Registration" tests="4" failures="1" errors="1" skipped="0" time="15.678" timestamp="2024-01-15T10:05:00">
+    <testcase name="test_new_user_registration" classname="RegistrationTests" time="4.567">
+    </testcase>
+    <testcase name="test_duplicate_email" classname="RegistrationTests" time="3.892">
+      <failure message="Duplicated email not detected" type="AssertionError">
+        Email validation failed to detect existing user
+      </failure>
+    </testcase>
+    <testcase name="test_password_strength" classname="RegistrationTests" time="2.345">
+    </testcase>
+    <testcase name="test_registration_email" classname="RegistrationTests" time="4.874">
+      <error message="Connection timeout sending email" type="SMTPException">
+        smtp.example.com:25 timed out
+      </error>
+    </testcase>
+  </testsuite>
+  <testsuite name="TestSuite.Dashboard" tests="3" failures="1" errors="0" skipped="1" time="11.014" timestamp="2024-01-15T10:10:00">
+    <testcase name="test_dashboard_load" classname="DashboardTests" time="3.123">
+    </testcase>
+    <testcase name="test_widget_data" classname="DashboardTests" time="4.567">
+      <failure message="Widget data mismatch" type="AssertionError">
+        Expected 12 widgets but found 10
+      </failure>
+    </testcase>
+    <testcase name="test_dashboard_export" classname="DashboardTests" time="3.324">
+      <skipped message="Export feature under maintenance"/>
+    </testcase>
+  </testsuite>
+</testsuites>
