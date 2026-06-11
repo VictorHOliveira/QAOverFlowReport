@@ -3,21 +3,21 @@
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-Interactive HTML test report generator. Parses **JUnit XML** (pytest, Jest, Playwright, etc.) and **Robot Framework** output files into a single self-contained dashboard HTML with charts, tables, and filtering.
+Gerador de relatórios HTML interativos para testes. Parseia arquivos **JUnit XML** (pytest, Jest, Playwright, etc.) e **Robot Framework** em um único HTML autossuficiente com gráficos, tabelas e filtros.
 
-## Features
+## Funcionalidades
 
-- **Multi-format** — JUnit XML (universal) + Robot Framework output.xml
+- **Multiformato** — JUnit XML (universal) + Robot Framework output.xml
 - **Auto-detect** — parser escolhe automaticamente o formato baseado na estrutura do XML
-- **Interactive Dashboard** — donut chart, bar chart, histograma de duração
-- **Suite & Test Metrics** — tabelas ordenáveis com filtro por status e busca textual
-- **Detail View** — accordion expansível com mensagens de erro e tags
-- **Dark / Light theme** — escuro por padrão, toggle para claro
-- **Single-file HTML** — Chart.js embutido, zero dependências externas
-- **Multi-file** — combina vários XMLs num único report
+- **Dashboard interativo** — gráfico de rosca, gráfico de barras, histograma de duração
+- **Métricas de suite & teste** — tabelas ordenáveis com filtro por status e busca textual
+- **Detalhes** — accordion expansível com mensagens de erro e tags
+- **Tema escuro / claro** — escuro por padrão, toggle para claro
+- **HTML único** — Chart.js embutido, zero dependências externas
+- **Múltiplos arquivos** — combina vários XMLs num único relatório
 - **CLI** — interface simples por linha de comando
 
-## Usage
+## Uso
 
 Você pode executar de **qualquer diretório**. O script aceita caminhos relativos ou absolutos para localizar os XMLs.
 
@@ -48,12 +48,12 @@ python -m qa_overflow_report results.xml --open
 | Forma | Exemplo | O que acontece |
 |---|---|---|
 | Arquivo único | `results.xml` | Processa só esse XML |
-| Vários arquivos | `a.xml b.xml` | Processa e combina todos num único report |
+| Vários arquivos | `a.xml b.xml` | Processa e combina todos num único relatório |
 | Diretório | `./reports/` | Escaneia recursivamente todos `*.xml` da pasta |
 | Caminho relativo | `../resultados/output.xml` | Resolve a partir do diretório atual |
 | Caminho absoluto | `C:\Projetos\results.xml` | Usa o caminho completo |
 
-## Install
+## Instalação
 
 ```bash
 pip install git+https://github.com/VictorHOliveira/QAOverFlowReport.git
@@ -65,53 +65,53 @@ Depois use como comando global:
 qa-overflow-report results.xml -o report.html
 ```
 
-## Output Example
+## Exemplo do Output
 
-| Section | Content |
-|---------|---------|
-| **Dashboard** | Total / Pass / Fail / Skip cards, donut chart, bar chart, duration stats |
-| **Suite Metrics** | Suite name, status, totals, time |
-| **Test Metrics** | Filterable table by status + search by name |
-| **Details** | Expandable suites with error messages and tags |
+| Seção | Conteúdo |
+|-------|----------|
+| **Dashboard** | Cartões de Total / Pass / Fail / Skip, gráfico de rosca, gráfico de barras, estatísticas de duração |
+| **Métricas de Suite** | Nome da suite, status, totais, tempo |
+| **Métricas de Teste** | Tabela filtrável por status + busca por nome |
+| **Detalhes** | Suites expansíveis com mensagens de erro e tags |
 
-## Supported XML Formats
+## Formatos XML Suportados
 
-| Format | Frameworks | Root tag |
-|--------|-----------|----------|
+| Formato | Frameworks | Tag raiz |
+|---------|------------|----------|
 | JUnit XML | pytest, Jest, Playwright, Mocha, JUnit, Cypress, Go test | `<testsuites>` / `<testsuite>` |
 | Robot Framework | Robot Framework | `<robot>` |
 
-## CLI Options
+## Opções da CLI
 
 ```
 usage: qa-overflow-report [-h] [-o OUTPUT] [-t {auto,junit,robot}] [--open] input [input ...]
 
 positional arguments:
-  input                 XML file(s) or directory(ies) to scan
+  input                 Arquivo(s) XML ou diretório(s) para escanear
 
 options:
-  -h, --help            show this help message and exit
-  -o, --output OUTPUT   Output HTML file (default: qa_overflow_report.html)
+  -h, --help            Exibe esta mensagem de ajuda e sai
+  -o, --output OUTPUT   Arquivo HTML de saída (padrão: qa_overflow_report.html)
   -t, --type {auto,junit,robot}
-                        Force parser type (default: auto-detect)
-  --open                Open the report in default browser after generation
+                        Força o tipo de parser (padrão: auto-detect)
+  --open                Abre o relatório no navegador após a geração
 ```
 
-## Project Structure
+## Estrutura do Projeto
 
 ```
 qa_overflow_report/
-├── __init__.py          # Package metadata
-├── __main__.py          # CLI entry point
-├── models.py            # Data models (TestCase, TestSuite, TestReport)
-├── generator.py         # HTML generator with Chart.js
-├── chartjs.min.js       # Chart.js library (embedded)
+├── __init__.py          # Metadados do pacote
+├── __main__.py          # Ponto de entrada da CLI
+├── models.py            # Modelos de dados (TestCase, TestSuite, TestReport)
+├── generator.py         # Gerador HTML com Chart.js
+├── chartjs.min.js       # Biblioteca Chart.js (embutida)
 └── parsers/
-    ├── base.py          # Base parser + auto-detection
-    ├── junit.py         # JUnit XML parser
-    └── robot.py         # Robot Framework output.xml parser
+    ├── base.py          # Parser base + auto-detecção
+    ├── junit.py         # Parser JUnit XML
+    └── robot.py         # Parser Robot Framework output.xml
 ```
 
-## License
+## Licença
 
 [MIT](LICENSE)
