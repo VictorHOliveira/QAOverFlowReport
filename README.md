@@ -17,24 +17,41 @@ Interactive HTML test report generator. Parses **JUnit XML** (pytest, Jest, Play
 - **Multi-file** — combina vários XMLs num único report
 - **CLI** — interface simples por linha de comando
 
-## Quick Start
+## Usage
+
+Você pode executar de **qualquer diretório**. O script aceita caminhos relativos ou absolutos para localizar os XMLs.
+
+### Sintaxe
 
 ```bash
-# Arquivo único
+# Caminho relativo (a partir do diretório atual)
 python -m qa_overflow_report results.xml -o report.html
+
+# Caminho absoluto
+python -m qa_overflow_report C:\Projetos\testes\results.xml -o C:\Reports\report.html
 
 # Múltiplos arquivos
 python -m qa_overflow_report junit.xml robot_output.xml -o report.html
 
-# Diretório inteiro
+# Diretório (escaneia todos .xml dentro)
 python -m qa_overflow_report ./reports/ -o report.html
 
-# Forçar tipo específico
+# Forçar tipo de parser
 python -m qa_overflow_report output.xml --type robot -o report.html
 
 # Abrir no navegador após gerar
 python -m qa_overflow_report results.xml --open
 ```
+
+### Como o `input` funciona
+
+| Forma | Exemplo | O que acontece |
+|---|---|---|
+| Arquivo único | `results.xml` | Processa só esse XML |
+| Vários arquivos | `a.xml b.xml` | Processa e combina todos num único report |
+| Diretório | `./reports/` | Escaneia recursivamente todos `*.xml` da pasta |
+| Caminho relativo | `../resultados/output.xml` | Resolve a partir do diretório atual |
+| Caminho absoluto | `C:\Projetos\results.xml` | Usa o caminho completo |
 
 ## Install
 
